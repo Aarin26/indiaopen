@@ -16,9 +16,17 @@ st.markdown(
     """
     <style>
       .stApp {background: #F7F9FC; color: #14243A;}
+      [data-testid="stHeader"] {background: #F7F9FC; border-bottom: 1px solid #E4EBF1;}
+      [data-testid="stToolbar"] {color: #40556C;}
       .block-container {max-width: 1500px; padding-top: 2.5rem; padding-bottom: 4rem;}
       [data-testid="stSidebar"] {background: #EAF0F5; border-right: 1px solid #D7E1E9;}
-      [data-testid="stSidebar"] .stMarkdown p {color: #40556C;}
+      [data-testid="stSidebar"] * {color: #14243A;}
+      [data-testid="stSidebar"] [data-baseweb="select"] > div,
+      [data-testid="stSidebar"] [data-baseweb="select"] input {
+        background: #FFFFFF !important;
+        color: #14243A !important;
+      }
+      [data-testid="stSidebar"] label {color: #40556C !important; font-weight: 600;}
       h1, h2, h3 {color: #14243A; letter-spacing: -0.025em;}
       h1 {font-weight: 750; margin-bottom: .15rem;}
       [data-testid="stMetric"] {
@@ -53,11 +61,19 @@ orders = con.execute("""
 stores = con.execute("SELECT city,store_id,night_date,fixed_cost_inr,orders,contribution_inr FROM read_parquet('data/dashboard/nights.parquet')").df()
 con.close()
 st.sidebar.header("Filters")
-cities = st.sidebar.multiselect("City", sorted(orders.city.unique()), default=sorted(orders.city.unique()))
-bands = st.sidebar.multiselect("Order period", ["day", "night"], default=["day", "night"])
-groups = st.sidebar.multiselect("Delivery fee experiment", sorted(orders.experiment_group.dropna().unique()), default=sorted(orders.experiment_group.dropna().unique()))
+city_choice = st.sidebar.selectbox("City", ["All cities", *sorted(orders.city.unique())])
+period_choice = st.sidebar.selectbox("Order period", ["Day and night", "Day", "Night"])
+group_choice = st.sidebar.selectbox(
+    "Delivery fee experiment",
+    ["Both groups", *sorted(orders.experiment_group.dropna().unique())],
+    format_func=lambda value: value.replace("_", " ").title(),
+)
 weeks = sorted(((pd.to_datetime(orders.order_date)-pd.Timestamp("2026-09-28")).dt.days//7+1).unique())
-selected_weeks = st.sidebar.multiselect("Week since launch", weeks, default=weeks)
+week_start, week_end = st.sidebar.slider("Weeks since launch", min_value=int(min(weeks)), max_value=int(max(weeks)), value=(int(min(weeks)), int(max(weeks))))
+cities = sorted(orders.city.unique()) if city_choice == "All cities" else [city_choice]
+bands = ["day", "night"] if period_choice == "Day and night" else [period_choice.lower()]
+groups = sorted(orders.experiment_group.dropna().unique()) if group_choice == "Both groups" else [group_choice]
+selected_weeks = range(week_start, week_end + 1)
 orders["week"] = (pd.to_datetime(orders.order_date)-pd.Timestamp("2026-09-28")).dt.days//7+1
 view = orders[orders.city.isin(cities) & orders.hour_band.isin(bands) & orders.experiment_group.isin(groups) & orders.week.isin(selected_weeks)]
 if view.empty:
@@ -69,7 +85,7 @@ variable = view.variable_contribution_inr.sum()
 selected_nights = stores[stores.city.isin(cities) & (((pd.to_datetime(stores.night_date)-pd.Timestamp("2026-09-28")).dt.days//7+1).isin(selected_weeks))]
 fixed = selected_nights.fixed_cost_inr.sum() if "night" in bands and set(groups)==set(orders.experiment_group.dropna().unique()) else 0
 margin = (variable-fixed)/count
-cards = st.columns(6)
+cards = [*st.columns(3), *st.columns(3)]
 for card,label,value in zip(cards,["Delivered orders","Gross merchandise value","Average order value","Contribution per order","Repeat customer rate","On-time delivery"],[f"{count:,}",f"₹{view.gmv_inr.sum():,.0f}",f"₹{view.gmv_inr.mean():,.0f}",f"₹{margin:,.2f}",f"{repeat:.1f}%",f"{view.on_time.mean()*100:.1f}%"]):
     card.metric(label,value)
 if fixed == 0 and "night" in bands:
@@ -78,18 +94,23 @@ else:
     st.caption("Contribution includes the full fixed cost of selected store nights when both assignment groups are selected.")
 summary = view.groupby(["week","city","hour_band"],as_index=False).agg(orders=("gmv_inr","size"),gmv=("gmv_inr","sum"),variable_contribution=("variable_contribution_inr","sum"))
 st.subheader("Order volume by week")
-chart = px.line(
-    summary, x="week", y="orders", color="city", facet_row="hour_band", markers=True,
-    labels={"week": "Week since launch", "orders": "Delivered orders", "city": "City", "hour_band": "Order period"},
-    color_discrete_map={"Bengaluru": "#0F766E", "Mumbai": "#315A9A", "Gurugram": "#C17737", "Hyderabad": "#7A5DA8"},
-)
-chart.update_layout(
-    paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", font_color="#40556C",
-    margin=dict(l=35, r=25, t=35, b=35), legend_title_text="City",
-)
-chart.update_xaxes(showgrid=False, dtick=1, linecolor="#DCE5EC")
-chart.update_yaxes(gridcolor="#E8EEF3", zeroline=False)
-st.plotly_chart(chart, width="stretch")
+chart_columns = st.columns(len(bands))
+for column, band in zip(chart_columns, bands):
+    with column:
+        st.markdown(f"**{band.title()} orders**")
+        chart = px.line(
+            summary[summary.hour_band == band], x="week", y="orders", color="city", markers=True,
+            labels={"week": "Week since launch", "orders": "Delivered orders", "city": "City"},
+            color_discrete_map={"Bengaluru": "#0F766E", "Mumbai": "#315A9A", "Gurugram": "#C17737", "Hyderabad": "#7A5DA8"},
+        )
+        chart.update_layout(
+            paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", font_color="#40556C",
+            margin=dict(l=35, r=20, t=20, b=35), legend_title_text="City",
+            height=360,
+        )
+        chart.update_xaxes(showgrid=False, dtick=1, linecolor="#DCE5EC")
+        chart.update_yaxes(gridcolor="#E8EEF3", zeroline=False, rangemode="tozero")
+        st.plotly_chart(chart, width="stretch")
 st.subheader("Store performance")
 store = st.selectbox("Select a store", sorted(view.store_id.unique()))
 st.dataframe(
