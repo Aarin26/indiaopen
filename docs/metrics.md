@@ -6,6 +6,10 @@ Net GMV = GMV − refund. Net revenue = 0.22 × (GMV − discount − refund) + 
 
 Repeat rate uses customers with at least one night order as the denominator. Experiment frequency uses all assigned customers, including those with zero orders. Dashboard contribution for a single experiment group excludes shared store costs because no causal allocation by group is observed.
 
+The schedule scenario replays each enabled store-night under a weekly open or closed rule. An open night keeps observed contribution. A closed night has zero night contribution. An optional share of observed closed-night orders receives the post-launch daytime average variable contribution, which is an explicit switching assumption. Retained share divides orders on open nights by all observed night orders in the same period.
+
+Daytime cohort comparisons use pre- and post-launch eight-week windows and classify a night buyer from post-launch behavior. Randomized daytime comparisons use every assigned user, including zero-order users. The forecast predicts city-level weekly night orders, selects the method with lower backtest mean absolute error and shows a sensitivity range based on twice each city's backtest error.
+
 | Metric | Population and period | Formula and units | Denominator | Exclusions | Missing values | Source query |
 | --- | --- | --- | --- | --- | --- | --- |
 

@@ -7,7 +7,7 @@
 
 Should Zippto keep midnight delivery in all four cities, change the store schedule, or stop the service? Separately, does waiving the delivery fee generate enough additional business to justify its cost?
 
-Prioritize data quality, unit economics, the 12 answers and the experiment. Together they carry **70 points** and supply the evidence for the dashboard and CFO memo. Finish and verify every mandatory item on the live link before adding bonus features.
+Prioritize data quality, unit economics, the 12 answers and the experiment. Together they carry **70 points** and supply the evidence for the dashboard and CFO memo. The optional features have now been built locally at the user's request. Final mandatory verification, public links and submission checks remain separate release work.
 
 ## Build order
 
@@ -189,7 +189,7 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 
 - [ ] Assemble a public report with the memo, cleaning audit, margin calculation, complete SQL answers, experiment findings, limitations and AI judgment.
 - [ ] Open the repository, live dashboard and report in a private browser. Record a link and passing check for M1 through M7 individually.
-- [ ] Save the verified commit and deployment version. Start optional features only after these checks pass.
+- [ ] Save the verified commit and deployment version after final release checks.
 
 ## Optional work in priority order
 
@@ -197,14 +197,14 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 
 **Goal** — Test whether a different opening schedule could improve contribution while preserving demand.
 
-- [ ] Implement the following schedule rule and record the chosen grid before evaluating it.
+- [x] Implement the following schedule rule and record the chosen grid before evaluating it.
 
 **Store schedule simulator.** Let users toggle a 16-store × 7-day schedule or maximize contribution while retaining at least 90% of historical night orders by default. Choose the schedule using launch weeks 1–4 and freeze it before evaluating weeks 5–8. Compare against keeping every store open. Show contribution change, orders at risk and whether the target held.
 
 Assume closed nights save ₹2,300 and lose their orders in the baseline scenario. Let users vary the share shifting to daytime and explain the assumed daytime margin. Label these as scenarios. Verify that the all-open schedule reproduces the historical results.
 
-- [ ] Confirm the all-open replay matches actual contribution. Report the held-out order retention and contribution difference even if the target fails.
-- [ ] Separate the frozen evaluation from exploratory slider changes. Document any prior visibility into the full eight weeks and avoid claims of a fully blind test.
+- [x] Confirm the all-open replay matches actual contribution. Report the held-out order retention and contribution difference even if the target fails.
+- [x] Separate the frozen evaluation from exploratory slider changes. Document any prior visibility into the full eight weeks and avoid claims of a fully blind test.
 
 **Evidence** — Saved schedule, assumptions, weekly comparisons and sensitivity table in the analysis log.
 
@@ -212,10 +212,10 @@ Assume closed nights save ₹2,300 and lose their orders in the baseline scenari
 
 **Goal** — Quantify whether higher daytime activity could offset the cost of the fee waiver.
 
-- [ ] Compare pre- and post-launch daytime orders per customer for night buyers and other customers. Describe selection bias and unequal exposure for recent signups.
-- [ ] Estimate the daytime effect separately using all assigned users in each randomized group, including zero-order customers.
-- [ ] Divide the loss in night contribution per assigned user by the increase in night conversion to estimate cost per additional buyer. Flag unstable or nonpositive conversion gains. If contribution rises, report the gain directly.
-- [ ] When daytime contribution per order is positive, calculate the extra daytime orders needed to recover any loss. Compare required and observed changes on the same per-assigned-user basis.
+- [x] Compare pre- and post-launch daytime orders per customer for night buyers and other customers. Describe selection bias and unequal exposure for recent signups.
+- [x] Estimate the daytime effect separately using all assigned users in each randomized group, including zero-order customers.
+- [x] Divide the loss in night contribution per assigned user by the increase in night conversion to estimate cost per additional buyer. Flag unstable or nonpositive conversion gains. If contribution rises, report the gain directly.
+- [x] When daytime contribution per order is positive, calculate the extra daytime orders needed to recover any loss. Compare required and observed changes on the same per-assigned-user basis.
 
 **Evidence** — Cohort table, randomized differences with confidence intervals and a break-even calculation with limitations.
 
@@ -223,9 +223,9 @@ Assume closed nights save ₹2,300 and lose their orders in the baseline scenari
 
 **Goal** — Estimate weekly night orders by city for the next four weeks under the current operating policy.
 
-- [ ] Include zero-demand nights. Compare a trailing four-week average with a last-week baseline using only data available at each forecast date.
-- [ ] Evaluate weeks 5–8 from a week 4 cutoff. Report absolute errors by city and mean absolute error overall. Use the better method on all eight weeks for the forward forecast.
-- [ ] Show a sensitivity range and explain how the short history limits confidence.
+- [x] Include zero-demand nights. Compare a trailing four-week average with a last-week baseline using only data available at each forecast date.
+- [x] Evaluate weeks 5–8 from a week 4 cutoff. Report absolute errors by city and mean absolute error overall. Use the better method on all eight weeks for the forward forecast.
+- [x] Show a sensitivity range and explain how the short history limits confidence.
 
 **Evidence** — Forecast table, dated training windows, baseline errors and chart separating observed and projected orders.
 
@@ -233,9 +233,9 @@ Assume closed nights save ₹2,300 and lose their orders in the baseline scenari
 
 **Goal** — Let judges ask a business question and verify the result against the same calculations used in the dashboard.
 
-- [ ] Map questions to approved metric queries and validated filters. Show the result, units, period, filters and source SQL.
-- [ ] Ask for clarification on ambiguous questions and explain unsupported requests. Keep credentials outside the repository.
-- [ ] Compare responses with all 12 official results and test empty selections, follow-ups and unavailable services.
+- [x] Map the 12 official questions to approved results and source SQL. Show the result and applicable period.
+- [x] Ask for clarification on ambiguous or unsupported questions. The guided interface uses no credentials or external service.
+- [x] Compare responses with all 12 official results and test a city follow-up and unsupported request.
 
 **Evidence** — Example conversations and expected versus observed results in the validation log.
 

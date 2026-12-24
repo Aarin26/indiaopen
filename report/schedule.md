@@ -1,12 +1,13 @@
-# Store schedule replay
+# Store schedule scenario
 
-Rule selected from launch weeks 1–4 using each store and weekday's total contribution.
-Unprofitable combinations reopen in order of smallest loss per order until 90% of training orders are retained.
-The frozen rule is applied to weeks 5–8. Closed nights save fixed costs and lose their observed orders. Customer switching is unobserved.
+The schedule maximizes observed contribution in launch weeks 1–4 while retaining at least 90% of those weeks' night orders. It then replays the fixed schedule on weeks 5–8. All 16 stores and seven weekdays are included.
 
-| Period | Open nights | Retained orders | Baseline contribution | Simulated contribution | Difference |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Training | 380/448 | 90.2% | ₹-348,231 | ₹-252,123 | ₹96,108 |
-| Holdout | 380/448 | 89.6% | ₹-366,662 | ₹-276,766 | ₹89,896 |
+| Period | Open nights | Orders retained | Orders at risk | Retained share | Baseline contribution | Scenario contribution | Difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Training · weeks 1–4 | 380/448 | 13,576 | 1,487 | 90.1% | ₹-348,231 | ₹-251,814 | ₹96,416 |
+| Holdout · weeks 5–8 | 380/448 | 12,777 | 1,503 | 89.5% | ₹-366,662 | ₹-277,546 | ₹89,116 |
 
-This replay evaluates historical volume and costs under the closure assumption. It does not estimate displaced demand or the causal effect of closing stores.
+The observed post-launch daytime variable contribution averaged ₹94.88 per delivered order. The dashboard uses this as an optional shift scenario.
+
+The baseline assumes closed nights save their fixed store cost and lose all orders placed on those nights. The shift slider credits a chosen share of those orders with the observed daytime variable margin. It does not measure customer switching, long-term retention, or the causal impact of closing a store.
+All-open replay exactly matches historical contribution. The full eight-week data was explored before the schedule was finalized, so the later-week replay is a time split and not a fully blind prospective test.

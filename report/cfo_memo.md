@@ -8,7 +8,7 @@ Test a reduced store schedule while maintaining night service. Keep the free-del
 
 1. Night contribution is ₹-24.36 per delivered order after all enabled store-night costs. Hyderabad is weakest at ₹-54.67 per night order.
 2. Free delivery increased night orders per assigned customer from 0.6501 to 0.7467. The difference is 0.0966, with a 95% interval of 0.0670 to 0.1262.
-3. The historical schedule replay saved ₹89,896 in weeks 5–8, while retaining 89.6% of night orders. The target was 90%, so the holdout missed it slightly.
+3. The optimized schedule replay improved contribution by ₹89,116 in weeks 5–8 under the closure scenario, while retaining 89.5% of night orders. The training target was 90%, so the later-week replay missed it slightly.
 
 ## Risks and next action
 

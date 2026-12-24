@@ -1,0 +1,230 @@
+[
+  {
+    "number": 1,
+    "question": "1. How many **delivered orders** are there after cleaning (all 16 weeks)?",
+    "sql_file": "q01_delivered_orders.sql",
+    "sql": "SELECT count(*) AS delivered_orders FROM clean_orders;",
+    "columns": [
+      "delivered_orders"
+    ],
+    "rows": [
+      [
+        316981
+      ]
+    ]
+  },
+  {
+    "number": 2,
+    "question": "2. What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities.",
+    "sql_file": "q02_net_gmv_by_city.sql",
+    "sql": "SELECT city, round(sum(gmv_inr-refund_inr),2) AS net_gmv_inr FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' GROUP BY city ORDER BY net_gmv_inr DESC;",
+    "columns": [
+      "city",
+      "net_gmv_inr"
+    ],
+    "rows": [
+      [
+        "Bengaluru",
+        32123771.74
+      ],
+      [
+        "Mumbai",
+        29164027.49
+      ],
+      [
+        "Gurugram",
+        17017372.66
+      ],
+      [
+        "Hyderabad",
+        16815852.52
+      ]
+    ]
+  },
+  {
+    "number": 3,
+    "question": "3. What **share of orders** since launch are night orders (%)?",
+    "sql_file": "q03_night_share.sql",
+    "sql": "SELECT round(100.0*count(*) FILTER (WHERE hour_band='night')/count(*),2) AS night_share_pct FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28';",
+    "columns": [
+      "night_share_pct"
+    ],
+    "rows": [
+      [
+        16.89
+      ]
+    ]
+  },
+  {
+    "number": 4,
+    "question": "4. What is the **average order value** (GMV) of night orders and of day orders since launch?",
+    "sql_file": "q04_average_order_value.sql",
+    "sql": "SELECT hour_band,round(avg(gmv_inr),2) AS aov_inr FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' GROUP BY hour_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "aov_inr"
+    ],
+    "rows": [
+      [
+        "day",
+        575.3
+      ],
+      [
+        "night",
+        475.08
+      ]
+    ]
+  },
+  {
+    "number": 5,
+    "question": "5. What is the **on-time %** (delivered within the promised minutes) for night and for day orders since launch?",
+    "sql_file": "q05_on_time_rate.sql",
+    "sql": "SELECT hour_band,round(100.0*count(*) FILTER (WHERE delivered_mins<=promised_mins)/count(*),2) AS on_time_pct FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' GROUP BY hour_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "on_time_pct"
+    ],
+    "rows": [
+      [
+        "day",
+        66.58
+      ],
+      [
+        "night",
+        80.31
+      ]
+    ]
+  },
+  {
+    "number": 6,
+    "question": "6. What is the **contribution margin per order** for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",
+    "sql_file": "q06_contribution_margin.sql",
+    "sql": "WITH v AS (SELECT hour_band,count(*) orders,sum(variable_contribution_inr) variable_contribution FROM order_economics WHERE placed_ist>=TIMESTAMP '2026-09-28' GROUP BY hour_band) SELECT hour_band,orders,round((variable_contribution-CASE WHEN hour_band='night' THEN (SELECT sum(fixed_cost_inr) FROM store_nights) ELSE 0 END)/orders,2) AS contribution_per_order_inr FROM v ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "orders",
+      "contribution_per_order_inr"
+    ],
+    "rows": [
+      [
+        "day",
+        144383,
+        94.88
+      ],
+      [
+        "night",
+        29343,
+        -24.36
+      ]
+    ]
+  },
+  {
+    "number": 7,
+    "question": "7. Which **city** has the most negative contribution margin per night order?",
+    "sql_file": "q07_worst_city.sql",
+    "sql": "WITH v AS (SELECT city,count(*) orders,sum(variable_contribution_inr) variable_contribution FROM order_economics WHERE placed_ist>=TIMESTAMP '2026-09-28' AND hour_band='night' GROUP BY city) SELECT city,round((variable_contribution-(SELECT sum(fixed_cost_inr) FROM store_nights sn WHERE sn.city=v.city))/orders,2) AS contribution_per_night_order_inr FROM v ORDER BY contribution_per_night_order_inr LIMIT 1;",
+    "columns": [
+      "city",
+      "contribution_per_night_order_inr"
+    ],
+    "rows": [
+      [
+        "Hyderabad",
+        -54.67
+      ]
+    ]
+  },
+  {
+    "number": 8,
+    "question": "8. What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?",
+    "sql_file": "q08_night_repeat_rate.sql",
+    "sql": "WITH customer_orders AS (SELECT customer_id,count(*) n FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' AND hour_band='night' GROUP BY customer_id) SELECT count(*) AS night_customers,round(100.0*count(*) FILTER (WHERE n>=2)/count(*),2) AS repeat_pct FROM customer_orders;",
+    "columns": [
+      "night_customers",
+      "repeat_pct"
+    ],
+    "rows": [
+      [
+        8968,
+        85.72
+      ]
+    ]
+  },
+  {
+    "number": 9,
+    "question": "9. What is the **refund rate** (refunded GMV as % of GMV) for night and for day orders since launch?",
+    "sql_file": "q09_refund_rate.sql",
+    "sql": "SELECT hour_band,round(100.0*sum(refund_inr)/sum(gmv_inr),2) AS refund_pct FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' GROUP BY hour_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "refund_pct"
+    ],
+    "rows": [
+      [
+        "day",
+        1.81
+      ],
+      [
+        "night",
+        2.72
+      ]
+    ]
+  },
+  {
+    "number": 10,
+    "question": "10. How many **duplicate order rows** did you remove?",
+    "sql_file": "q10_duplicates_removed.sql",
+    "sql": "SELECT count(*)-(SELECT count(*) FROM unique_events) AS duplicate_rows_removed FROM raw_orders;",
+    "columns": [
+      "duplicate_rows_removed"
+    ],
+    "rows": [
+      [
+        3702
+      ]
+    ]
+  },
+  {
+    "number": 11,
+    "question": "11. How many **raw rows** have timestamps stamped in UTC?",
+    "sql_file": "q11_raw_utc_rows.sql",
+    "sql": "SELECT count(*) AS raw_utc_rows FROM raw_orders WHERE source_system='legacy_pos';",
+    "columns": [
+      "raw_utc_rows"
+    ],
+    "rows": [
+      [
+        102224
+      ]
+    ]
+  },
+  {
+    "number": 12,
+    "question": "12. Experiment: how many **night orders per assigned user** did the free-delivery group and the control group place since launch, and what is the % lift?",
+    "sql_file": "q12_experiment_lift.sql",
+    "sql": "WITH counts AS (SELECT customer_id,count(*) AS n FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' AND hour_band='night' GROUP BY customer_id), groups AS (SELECT a.experiment_group,count(*) AS assigned_users,sum(coalesce(c.n,0)) AS night_orders,1.0*sum(coalesce(c.n,0))/count(*) AS orders_per_assigned_user FROM raw_assignment a LEFT JOIN counts c USING(customer_id) GROUP BY a.experiment_group) SELECT experiment_group,assigned_users,night_orders,round(orders_per_assigned_user,4) AS orders_per_assigned_user,round(100.0*(orders_per_assigned_user/(SELECT orders_per_assigned_user FROM groups WHERE experiment_group='control')-1),2) AS lift_vs_control_pct FROM groups ORDER BY experiment_group;",
+    "columns": [
+      "experiment_group",
+      "assigned_users",
+      "night_orders",
+      "orders_per_assigned_user",
+      "lift_vs_control_pct"
+    ],
+    "rows": [
+      [
+        "control",
+        20902,
+        13589,
+        0.6501,
+        0.0
+      ],
+      [
+        "free_delivery",
+        21098,
+        15754,
+        0.7467,
+        14.85
+      ]
+    ]
+  }
+]

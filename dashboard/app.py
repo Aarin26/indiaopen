@@ -1,11 +1,15 @@
 """Interactive view of the verified Night Owl dataset."""
 from pathlib import Path
+import sys
 import duckdb
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from analysis.schedule import WEEKDAYS, optimize_schedule, prepare_nights, replay, summary as schedule_summary
+from analysis.ask_data import load_answers, respond
 st.set_page_config(
     page_title="Night Owl | Zippto Analytics",
     page_icon="📊",
@@ -127,12 +131,173 @@ st.dataframe(
     hide_index=True,
     width="stretch",
 )
+schedule_tab, daytime_tab, forecast_tab, ask_tab = st.tabs(
+    ["Schedule simulator", "Daytime ordering", "Demand forecast", "Ask the data"]
+)
+with schedule_tab:
+    st.subheader("Night schedule simulator")
+    st.caption(
+        "Choose store opening nights using weeks 1–4. The same weekly rules are replayed "
+        "on weeks 5–8. This scenario assumes an order on a closed night is lost unless "
+        "you set a daytime shift share."
+    )
+    schedule_nights = prepare_nights(pd.read_parquet(ROOT / "data/dashboard/schedule_nights.parquet"))
+    control_a, control_b = st.columns(2)
+    with control_a:
+        preset = st.radio("Starting schedule", ["Optimized schedule", "All stores open"], horizontal=True)
+    with control_b:
+        target = st.slider("Minimum training orders retained", 80, 100, 90, step=1) / 100
+    if preset == "Optimized schedule":
+        initial_rules = optimize_schedule(schedule_nights, target)
+    else:
+        initial_rules = optimize_schedule(schedule_nights, target).assign(open=True)
+    grid = initial_rules.pivot(index="store_id", columns="weekday", values="open")
+    grid = grid.reindex(columns=WEEKDAYS).reset_index()
+    grid.insert(1, "city", grid["store_id"].map(stores.drop_duplicates("store_id").set_index("store_id")["city"]))
+    edited_grid = st.data_editor(
+        grid,
+        column_config={
+            "store_id": "Store",
+            "city": "City",
+            **{day: st.column_config.CheckboxColumn(day) for day in WEEKDAYS},
+        },
+        disabled=["store_id", "city"],
+        hide_index=True,
+        width="stretch",
+        key=f"schedule_{preset}_{target:.2f}",
+    )
+    shift_percent = st.slider(
+        "Closed-night orders assumed to shift to daytime",
+        min_value=0, max_value=100, value=0, step=5,
+    )
+    daytime_margin = orders.loc[orders.hour_band == "day", "variable_contribution_inr"].mean()
+    scenario_rules = edited_grid.melt(
+        id_vars=["store_id", "city"], value_vars=WEEKDAYS,
+        var_name="weekday", value_name="open",
+    )
+    scenario = replay(
+        schedule_nights, scenario_rules, shift_percent / 100, daytime_margin,
+    )
+    scenario_summary = schedule_summary(scenario)
+    holdout = scenario_summary.iloc[1]
+    result_cards = st.columns(3)
+    result_cards[0].metric("Weeks 5–8 contribution change", f"₹{holdout['Difference']:,.0f}")
+    result_cards[1].metric("Weeks 5–8 orders retained", f"{holdout['Retained share']:.1%}")
+    result_cards[2].metric("Weeks 5–8 orders at risk", f"{holdout['Orders at risk']:,}")
+    display_summary = scenario_summary.copy()
+    display_summary["Retained share"] *= 100
+    st.dataframe(
+        display_summary,
+        column_config={
+            "Retained share": st.column_config.NumberColumn("Retained share", format="%.1f%%"),
+            "Baseline contribution": st.column_config.NumberColumn("Baseline contribution", format="₹%.0f"),
+            "Scenario contribution": st.column_config.NumberColumn("Scenario contribution", format="₹%.0f"),
+            "Difference": st.column_config.NumberColumn("Difference", format="₹%.0f"),
+        },
+        hide_index=True, width="stretch",
+    )
+    if holdout["Retained share"] < target:
+        st.warning("The selected schedule missed the training retention target on weeks 5–8.")
+    st.caption(
+        f"Shifted orders receive ₹{daytime_margin:,.2f} each, the observed daytime variable "
+        "contribution per order. The shift share is an assumption. Store closures and "
+        "their customer effects were not observed."
+    )
+with daytime_tab:
+    st.subheader("Daytime ordering")
+    behavior = pd.read_parquet(ROOT / "data/dashboard/customer_behavior.parquet")
+    cohorts = behavior.groupby("night_buyer", as_index=False).agg(
+        assigned_users=("customer_id", "size"),
+        before_launch=("pre_day", "mean"),
+        after_launch=("post_day", "mean"),
+    )
+    cohorts["change"] = cohorts.after_launch - cohorts.before_launch
+    cohorts["night_buyer"] = cohorts.night_buyer.map({
+        True: "Night buyers", False: "Other assigned users"
+    })
+    st.dataframe(
+        cohorts,
+        column_config={
+            "night_buyer": "Post-launch cohort",
+            "assigned_users": "Assigned users",
+            "before_launch": st.column_config.NumberColumn("Day orders/user before", format="%.3f"),
+            "after_launch": st.column_config.NumberColumn("Day orders/user after", format="%.3f"),
+            "change": st.column_config.NumberColumn("Change/user", format="%+.3f"),
+        },
+        hide_index=True, width="stretch",
+    )
+    st.caption(
+        "Cohorts are defined by post-launch behavior and are descriptive. "
+        "The randomized fee comparison and its uncertainty are in the analysis below."
+    )
+with forecast_tab:
+    st.subheader("Four-week night demand forecast")
+    history = pd.read_parquet(ROOT / "data/dashboard/night_weekly_history.parquet")
+    forward = pd.read_parquet(ROOT / "data/dashboard/night_forecast.parquet")
+    forecast_city = st.selectbox("Forecast city", sorted(history.city.unique()))
+    observed = history[history.city == forecast_city][["week", "orders"]].assign(series="Observed")
+    projected = (
+        forward[forward.city == forecast_city][["week", "forecast_orders"]]
+        .rename(columns={"forecast_orders": "orders"}).assign(series="Forecast")
+    )
+    forecast_chart = px.line(
+        pd.concat([observed, projected], ignore_index=True),
+        x="week", y="orders", color="series", markers=True,
+        labels={"week": "Week since launch", "orders": "Night orders", "series": "Series"},
+        color_discrete_map={"Observed": "#244B6B", "Forecast": "#9A7754"},
+        template="plotly_white",
+    )
+    forecast_chart.update_layout(
+        paper_bgcolor="#F5F7F9", plot_bgcolor="#F5F7F9",
+        font=dict(color="#34495E", size=13),
+        margin=dict(l=35, r=20, t=20, b=35), height=350,
+    )
+    forecast_chart.update_xaxes(dtick=1, showgrid=False)
+    forecast_chart.update_yaxes(gridcolor="#E8EEF3", rangemode="tozero")
+    st.plotly_chart(forecast_chart, width="stretch")
+    st.dataframe(
+        forward[forward.city == forecast_city][
+            ["week", "forecast_orders", "low_sensitivity", "high_sensitivity"]
+        ],
+        column_config={
+            "week": "Week",
+            "forecast_orders": "Forecast orders",
+            "low_sensitivity": "Low sensitivity",
+            "high_sensitivity": "High sensitivity",
+        },
+        hide_index=True, width="stretch",
+    )
+    st.caption(
+        "The range is forecast ± two times the city's backtest mean absolute error. "
+        "It is a sensitivity range, not a confidence interval."
+    )
+with ask_tab:
+    st.subheader("Ask the data")
+    st.caption("Ask about any of the 12 official business questions. Answers show the verified result and SQL.")
+    if "ask_messages" not in st.session_state:
+        st.session_state.ask_messages = []
+    if "ask_previous" not in st.session_state:
+        st.session_state.ask_previous = None
+    for role, content in st.session_state.ask_messages:
+        with st.chat_message(role):
+            st.markdown(content)
+    prompt = st.chat_input("For example, what is the night repeat rate?")
+    if prompt:
+        with st.chat_message("user"):
+            st.markdown(prompt)
+        response, previous = respond(prompt, load_answers(), st.session_state.ask_previous)
+        with st.chat_message("assistant"):
+            st.markdown(response)
+        st.session_state.ask_messages.extend([("user", prompt), ("assistant", response)])
+        st.session_state.ask_previous = previous
 st.subheader("Analysis and methodology")
 for label,path in [
     ("Business questions and SQL","report/answers.md"),
     ("Data quality and cleaning","docs/cleaning_audit.md"),
     ("Free-delivery experiment","report/experiment.md"),
     ("Store schedule analysis","report/schedule.md"),
+    ("Daytime ordering","report/daytime.md"),
+    ("Demand forecast","report/forecast.md"),
     ("CFO recommendation","report/cfo_memo.md"),
 ]:
     with st.expander(label):

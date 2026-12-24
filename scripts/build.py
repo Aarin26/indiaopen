@@ -1,5 +1,6 @@
 """Build the analysis database and export the official answer table."""
 from pathlib import Path
+import json
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,4 +32,18 @@ for question, path, query, columns, rows in answers:
     sections.extend("| " + " | ".join(str(value) for value in row) + " |" for row in rows)
     sections.extend(["", f"Source [`{path.name}`](../sql/answers/{path.name})", "", "```sql", query, "```", ""])
 (ROOT / "report/answers.md").write_text("\n".join(sections), encoding="utf-8")
+(ROOT / "data/dashboard/answers.json").write_text(
+    json.dumps([
+        {
+            "number": index,
+            "question": question,
+            "sql_file": path.name,
+            "sql": query,
+            "columns": columns,
+            "rows": rows,
+        }
+        for index, (question, path, query, columns, rows) in enumerate(answers, 1)
+    ], ensure_ascii=False, indent=2),
+    encoding="utf-8",
+)
 con.close()
