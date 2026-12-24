@@ -4,7 +4,7 @@ Use the verified metrics and published extracts from data/dashboard. Link each c
 
 ## Visual design
 
-The dashboard uses a light slate background, white metric cards, navy text and teal as its primary accent. City lines have distinct colors that remain legible on a white chart. The interface uses full business metric names and displays the date range, IST timezone and INR units above the figures. The palette is configured in `.streamlit/config.toml`, with layout refinements in `dashboard/app.py`.
+The dashboard uses a slate blue page background, softly tinted cards and charts, navy text and teal as its primary accent. City lines have distinct colors that remain legible on the chart. The interface uses full business metric names and displays the date range, IST timezone and INR units above the figures. The palette is configured in `.streamlit/config.toml`, with layout refinements in `dashboard/app.py`.
 
 The Streamlit render check passes with six metric cards, three sidebar dropdowns, one week slider and no application exceptions. The KPI cards use a three-column grid so long currency values remain visible. Day and night have separate charts with independent scales.
 

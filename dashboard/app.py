@@ -15,23 +15,23 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .stApp {background: #F7F9FC; color: #14243A;}
-      [data-testid="stHeader"] {background: #F7F9FC; border-bottom: 1px solid #E4EBF1;}
+      .stApp {background: #E8EEF3; color: #14243A;}
+      [data-testid="stHeader"] {background: #E8EEF3; border-bottom: 1px solid #CBD7E1;}
       [data-testid="stToolbar"] {color: #40556C;}
       .block-container {max-width: 1500px; padding-top: 2.5rem; padding-bottom: 4rem;}
-      [data-testid="stSidebar"] {background: #EAF0F5; border-right: 1px solid #D7E1E9;}
+      [data-testid="stSidebar"] {background: #D8E3EC; border-right: 1px solid #C4D1DC;}
       [data-testid="stSidebar"] * {color: #14243A;}
       [data-testid="stSidebar"] [data-baseweb="select"] > div,
       [data-testid="stSidebar"] [data-baseweb="select"] input {
-        background: #FFFFFF !important;
+        background: #F4F7FA !important;
         color: #14243A !important;
       }
       [data-testid="stSidebar"] label {color: #40556C !important; font-weight: 600;}
       h1, h2, h3 {color: #14243A; letter-spacing: -0.025em;}
       h1 {font-weight: 750; margin-bottom: .15rem;}
       [data-testid="stMetric"] {
-        background: #FFFFFF;
-        border: 1px solid #DCE5EC;
+        background: #F4F7FA;
+        border: 1px solid #CAD6E0;
         border-radius: 12px;
         padding: 1rem 1.1rem;
         box-shadow: 0 2px 8px rgba(20,36,58,.035);
@@ -39,8 +39,8 @@ st.markdown(
       [data-testid="stMetricLabel"] {color: #50657C; font-size: .89rem;}
       [data-testid="stMetricValue"] {color: #14243A; font-weight: 700;}
       [data-testid="stExpander"] {
-        background: #FFFFFF;
-        border: 1px solid #DCE5EC;
+        background: #F4F7FA;
+        border: 1px solid #CAD6E0;
         border-radius: 10px;
       }
       div.stButton > button[kind="primary"] {background: #0F766E;}
@@ -104,7 +104,7 @@ for column, band in zip(chart_columns, bands):
             color_discrete_map={"Bengaluru": "#0F766E", "Mumbai": "#315A9A", "Gurugram": "#C17737", "Hyderabad": "#7A5DA8"},
         )
         chart.update_layout(
-            paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", font_color="#40556C",
+            paper_bgcolor="#F4F7FA", plot_bgcolor="#F4F7FA", font_color="#40556C",
             margin=dict(l=35, r=20, t=20, b=35), legend_title_text="City",
             height=360,
         )
