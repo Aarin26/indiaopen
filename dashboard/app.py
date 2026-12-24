@@ -15,35 +15,36 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .stApp {background: #E8EEF3; color: #14243A;}
-      [data-testid="stHeader"] {background: #E8EEF3; border-bottom: 1px solid #CBD7E1;}
+      .stApp {background: #EDF1F4; color: #14243A;}
+      [data-testid="stHeader"] {background: #EDF1F4; border-bottom: 1px solid #D1D9E0;}
       [data-testid="stToolbar"] {color: #40556C;}
       .block-container {max-width: 1500px; padding-top: 2.5rem; padding-bottom: 4rem;}
-      [data-testid="stSidebar"] {background: #D8E3EC; border-right: 1px solid #C4D1DC;}
+      [data-testid="stSidebar"] {background: #E2E8ED; border-right: 1px solid #CDD6DE;}
       [data-testid="stSidebar"] * {color: #14243A;}
       [data-testid="stSidebar"] [data-baseweb="select"] > div,
       [data-testid="stSidebar"] [data-baseweb="select"] input {
-        background: #F4F7FA !important;
+        background: #F5F7F9 !important;
         color: #14243A !important;
       }
       [data-testid="stSidebar"] label {color: #40556C !important; font-weight: 600;}
       h1, h2, h3 {color: #14243A; letter-spacing: -0.025em;}
       h1 {font-weight: 750; margin-bottom: .15rem;}
       [data-testid="stMetric"] {
-        background: #DCECE9;
-        border: 1px solid #B9D4CE;
-        border-radius: 12px;
+        background: #E1E7EC;
+        border: 1px solid #CDD6DE;
+        border-radius: 8px;
         padding: 1rem 1.1rem;
-        box-shadow: 0 3px 10px rgba(20,66,64,.07);
+        box-shadow: none;
       }
-      [data-testid="stMetricLabel"] {color: #3D6462; font-size: .89rem;}
+      [data-testid="stMetricLabel"] {color: #45586B; font-size: .89rem;}
       [data-testid="stMetricValue"] {color: #14243A; font-weight: 700;}
       [data-testid="stExpander"] {
-        background: #F4F7FA;
-        border: 1px solid #CAD6E0;
-        border-radius: 10px;
+        background: #E3E9EE;
+        border: 1px solid #CDD6DE;
+        border-radius: 8px;
       }
-      div.stButton > button[kind="primary"] {background: #0F766E;}
+      [data-baseweb="slider"] [role="slider"] {background: #355A78 !important; border-color: #355A78 !important;}
+      div.stButton > button[kind="primary"] {background: #355A78;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -101,11 +102,14 @@ for column, band in zip(chart_columns, bands):
         chart = px.line(
             summary[summary.hour_band == band], x="week", y="orders", color="city", markers=True,
             labels={"week": "Week since launch", "orders": "Delivered orders", "city": "City"},
-            color_discrete_map={"Bengaluru": "#0F766E", "Mumbai": "#315A9A", "Gurugram": "#C17737", "Hyderabad": "#7A5DA8"},
+            color_discrete_map={"Bengaluru": "#244B6B", "Mumbai": "#52718E", "Gurugram": "#9A7754", "Hyderabad": "#6C6F82"},
+            template="plotly_white",
         )
         chart.update_layout(
-            paper_bgcolor="#F4F7FA", plot_bgcolor="#F4F7FA", font_color="#40556C",
+            paper_bgcolor="#F5F7F9", plot_bgcolor="#F5F7F9",
+            font=dict(color="#34495E", size=13),
             margin=dict(l=35, r=20, t=20, b=35), legend_title_text="City",
+            legend=dict(font=dict(color="#34495E"), title_font=dict(color="#34495E")),
             height=360,
         )
         chart.update_xaxes(showgrid=False, dtick=1, linecolor="#DCE5EC")
