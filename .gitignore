@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.streamlit/secrets.toml
+/*.csv
+/cost_sheet.json
+/data/work/
+*.duckdb
+*.duckdb.wal
+/data/work/**
+!/data/work/.gitkeep

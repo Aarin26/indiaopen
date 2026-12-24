@@ -1,0 +1,2 @@
+-- 8. What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?
+WITH customer_orders AS (SELECT customer_id,count(*) n FROM clean_orders WHERE placed_ist>=TIMESTAMP '2026-09-28' AND hour_band='night' GROUP BY customer_id) SELECT count(*) AS night_customers,round(100.0*count(*) FILTER (WHERE n>=2)/count(*),2) AS repeat_pct FROM customer_orders;

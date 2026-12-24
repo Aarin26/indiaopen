@@ -1,0 +1,2 @@
+-- 7. Which **city** has the most negative contribution margin per night order?
+WITH v AS (SELECT city,count(*) orders,sum(variable_contribution_inr) variable_contribution FROM order_economics WHERE placed_ist>=TIMESTAMP '2026-09-28' AND hour_band='night' GROUP BY city) SELECT city,round((variable_contribution-(SELECT sum(fixed_cost_inr) FROM store_nights sn WHERE sn.city=v.city))/orders,2) AS contribution_per_night_order_inr FROM v ORDER BY contribution_per_night_order_inr LIMIT 1;
