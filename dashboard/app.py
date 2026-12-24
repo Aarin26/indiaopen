@@ -30,13 +30,13 @@ st.markdown(
       h1, h2, h3 {color: #14243A; letter-spacing: -0.025em;}
       h1 {font-weight: 750; margin-bottom: .15rem;}
       [data-testid="stMetric"] {
-        background: #F4F7FA;
-        border: 1px solid #CAD6E0;
+        background: #DCECE9;
+        border: 1px solid #B9D4CE;
         border-radius: 12px;
         padding: 1rem 1.1rem;
-        box-shadow: 0 2px 8px rgba(20,36,58,.035);
+        box-shadow: 0 3px 10px rgba(20,66,64,.07);
       }
-      [data-testid="stMetricLabel"] {color: #50657C; font-size: .89rem;}
+      [data-testid="stMetricLabel"] {color: #3D6462; font-size: .89rem;}
       [data-testid="stMetricValue"] {color: #14243A; font-weight: 700;}
       [data-testid="stExpander"] {
         background: #F4F7FA;
