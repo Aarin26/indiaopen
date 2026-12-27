@@ -1,6 +1,14 @@
-# Zippto Night Owl dataset (v1.1)
+# Zippto Night Owl
 
-India AI Open, Round 2, Data Analyst (Build).
+An evidence-led decision on Zippto's midnight delivery economics for India AI Open Round 2. The project includes a reproducible data audit, 12 SQL answers, customer-level experiment analysis, a public-ready dashboard, and a CFO recommendation. [Read the consolidated report](report/FINAL_REPORT.md) or [download the PDF](report/Zippto_Night_Owl_Report.pdf).
+
+## Decision in brief
+
+Pilot a reduced night store schedule while keeping the service. Night contribution is −₹24.36 per delivered order after store-night costs. Free delivery increases night ordering but reduces variable contribution by ₹12.73 per assigned user. A proposed schedule improves historical contribution in a later-week replay, subject to a live demand-retention guardrail. The [one-page memo](report/cfo_memo.md) explains the evidence and risks.
+
+## Supplied dataset
+
+India AI Open, Round 2, Data Analyst (Build), dataset v1.1.
 
 - `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
 - `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
@@ -8,7 +16,7 @@ India AI Open, Round 2, Data Analyst (Build).
 - `cost_sheet.json`, `cost_rider_by_hour.csv`: margin, packaging, night store and rider costs.
 - `questions.md`: the 12 business questions and the definitions to use.
 
-v1.1 adds `questions.md` and this README. The data files are unchanged from v1.
+The official v1.1 release added `questions.md`. The input files are unchanged from v1.
 
 ## Reproduce the analysis
 
@@ -21,6 +29,8 @@ The build writes a local DuckDB database and reviewed Parquet extracts. The file
 The build also writes `data/dashboard/answers.json` for the guided Ask the Data interface. The schedule analysis exports a store-weekday rule and night table. The bonus analysis exports customer behavior and forecast tables. These reviewed files allow the dashboard to run without the raw CSV inputs or local DuckDB database. The interactive schedule is a scenario based on historical store nights. The chat matches questions to verified SQL results and does not generate new queries.
 
 The consolidated submission report is `report/FINAL_REPORT.md` and `report/Zippto_Night_Owl_Report.pdf`. Its first page contains the CFO memo, followed by the audit, cost build-up, all 12 answers with SQL, experiment and bonus analyses.
+
+The [20-minute walkthrough guide](docs/walkthrough.md) maps the business decision to the audit, cost build-up, experiment, schedule and source code.
 
 ## Dashboard deployment
 

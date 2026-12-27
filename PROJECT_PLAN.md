@@ -7,7 +7,7 @@
 
 Should Zippto keep midnight delivery in all four cities, change the store schedule, or stop the service? Separately, does waiving the delivery fee generate enough additional business to justify its cost?
 
-Prioritize data quality, unit economics, the 12 answers and the experiment. Together they carry **70 points** and supply the evidence for the dashboard and CFO memo. The optional features have now been built locally at the user's request. Final mandatory verification, public links and submission checks remain separate release work.
+Prioritize data quality, unit economics, the 12 answers and the experiment. Together they carry **70 points** and supply the evidence for the dashboard and CFO memo. The optional features are built and locally verified. Public links and final access checks remain release work.
 
 ## Build order
 
@@ -23,14 +23,14 @@ Start the AI log in Phase 1. Close each phase only after its checkpoints pass an
 
 ## Project structure
 
-The original v1.1 inputs stay in the root. The public repository excludes raw data and local working files. Publish reviewed dashboard extracts and document how to reproduce them. The SQL and Python files are starting points for implementation.
+The original v1.1 inputs stay in the root. The public repository excludes raw data and local working files. Reviewed dashboard extracts are committed so the app can run without the original inputs. SQL and Python generate the analysis and reports.
 
 ```text
 india open/
-├── README.md, questions.md, PROJECT_PLAN.md
+├── README.md, questions.md, PROJECT_PLAN.md, requirements.txt
 ├── *.csv, cost_sheet.json      Original inputs
 ├── .gitignore                  Local data, caches and secrets
-├── scripts/check_setup.py      Input and question mapping checks
+├── scripts/                    Setup, build, audit, report and verification
 ├── docs/
 │   ├── cleaning_audit.md
 │   ├── metrics.md
@@ -39,21 +39,26 @@ india open/
 │   └── ai_usage.md
 ├── data/
 │   ├── work/                   Local intermediate tables
-│   └── dashboard/              Reviewed extracts
+│   └── dashboard/              Reviewed extracts included in the release
 ├── sql/
 │   ├── 01_quality.sql
 │   ├── 02_clean.sql
 │   ├── 03_economics.sql
+│   ├── 04_city_hour_economics.sql
 │   └── answers/                One query per question
 ├── analysis/
 │   ├── experiment.py
+│   ├── unit_economics.py
 │   ├── schedule.py
+│   ├── ask_data.py
 │   └── bonus.py
 ├── dashboard/app.py
 ├── report/
-│   ├── answers.md
-│   └── cfo_memo.md
-└── tests/README.md             Validation scenarios
+│   ├── answers.md, cfo_memo.md, experiment.md
+│   ├── schedule.md, daytime.md, forecast.md, unit_economics.md
+│   ├── FINAL_REPORT.md, Zippto_Night_Owl_Report.pdf
+│   └── submission_summary.md
+└── tests/                      Automated validation scenarios
 ```
 
 Run `python scripts/check_setup.py` from the root to verify the supplied files and question mapping. Record the analysis dependencies and execution commands in the repository README as implementation progresses.
@@ -165,11 +170,12 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 ### M5 — Live dashboard · 12 points
 
 - [x] Publish reviewed extracts. Recompute ratios and distinct customers for each selection. Keep the official answers fixed to their prescribed populations and label them separately from filtered charts.
-- [ ] Add links to the audit, cost breakdown, SQL answers, experiment results, report and AI record. Verify that the deployment works without local raw files.
+- [x] Include the audit, cost breakdown, SQL answers, experiment results, report download and AI record in the dashboard. Run locally with only reviewed extracts.
 
 - [x] Build a Streamlit dashboard with orders, GMV, average order value, contribution per order, repeat rate and on-time percentage.
 - [x] Support city, hour band, week and experiment-group filters with store drill-down. Show the active date range, metric definitions and clear empty states.
-- [ ] Test representative filter combinations against SQL. Verify the dashboard opens without login in a private browser window.
+- [x] Test representative filter combinations against SQL.
+- [ ] Verify the deployed dashboard opens without login in a private browser window.
 
 ### Phase 7 — Complete the mandatory release
 
@@ -187,7 +193,7 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 
 ### Mandatory release checks
 
-- [ ] Assemble a public report with the memo, cleaning audit, margin calculation, complete SQL answers, experiment findings, limitations and AI judgment.
+- [x] Assemble the report with the memo, cleaning audit, margin calculation, complete SQL answers, experiment findings, limitations and AI judgment.
 - [ ] Open the repository, live dashboard and report in a private browser. Record a link and passing check for M1 through M7 individually.
 - [ ] Save the verified commit and deployment version after final release checks.
 
@@ -243,13 +249,13 @@ Assume closed nights save ₹2,300 and lose their orders in the baseline scenari
 
 **Goal** — Deliver a reproducible project and confidently explain the decisions in 20 minutes.
 
-- [ ] Rebuild from the documented inputs and rerun every mandatory check after optional changes. Restore the verified release if an optional feature breaks it.
-- [ ] Update the report with verified optional findings, label scenario assumptions and confirm the memo still fits one page.
+- [x] Rebuild from the documented inputs and rerun every mandatory check after optional changes.
+- [x] Update the report with verified optional findings, label scenario assumptions and confirm the memo still fits one page.
 - [ ] Record final URLs, commit, check date and remaining limitations in the validation log.
 
 ## Final submission checks
 
 - [ ] Public repository with reproducible SQL or notebook, documentation and genuine commit history.
 - [ ] Live dashboard and report accessible without login. Test all three links before submission because links lock after submitting.
-- [ ] Three-line summary within 600 characters covering what was built, how it works and what comes next.
+- [x] Three-line summary within 600 characters covering what was built, how it works and what comes next.
 - [ ] Rehearse the walkthrough using one cleaning decision, one margin calculation, one experiment limitation and the schedule test if included. Be ready to explain every submitted line of code.

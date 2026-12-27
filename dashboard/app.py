@@ -331,6 +331,12 @@ with ask_tab:
         st.session_state.ask_messages.extend([("user", prompt), ("assistant", response)])
         st.session_state.ask_previous = previous
 st.subheader("Analysis and methodology")
+st.download_button(
+    "Download the full report (PDF)",
+    data=(ROOT / "report/Zippto_Night_Owl_Report.pdf").read_bytes(),
+    file_name="Zippto_Night_Owl_Report.pdf",
+    mime="application/pdf",
+)
 for label,path in [
     ("Business questions and SQL","report/answers.md"),
     ("Data quality and cleaning","docs/cleaning_audit.md"),
@@ -341,6 +347,7 @@ for label,path in [
     ("Demand forecast","report/forecast.md"),
     ("CFO recommendation","report/cfo_memo.md"),
     ("AI use and verification","docs/ai_usage.md"),
+    ("20-minute walkthrough guide","docs/walkthrough.md"),
 ]:
     with st.expander(label):
         st.markdown((ROOT/path).read_text(encoding="utf-8"))

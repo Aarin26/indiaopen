@@ -39,5 +39,7 @@ Browser access was unavailable through the connected computer-use host. No publi
 
 The pinned `requirements.txt` installed into a fresh Python 3.12 environment. From that environment, the setup check, full SQL build, audit, unit economics, experiment, schedule, forecast, PDF generation, report verification and all six automated tests passed. The local Streamlit server returned HTTP 200. The dashboard's selected Mumbai night-control weeks 1–4 order count matched an independent SQL query.
 
+After adding the report download and walkthrough link on 27 December, six tests passed again, `scripts/verify.py` again reconciled all 12 answers, 173,726 dashboard rows, 896 store-nights and nine PDF pages, and `compileall` passed. These are local checks. The public-access checks remain pending in the [release checklist](release_checklist.md).
+
 | Date | Check | Expected | Observed | Independent method | Resolution | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
