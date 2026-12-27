@@ -10,7 +10,3 @@ The schedule scenario replays each enabled store-night under a weekly open or cl
 
 Daytime cohort comparisons use pre- and post-launch eight-week windows and classify a night buyer from post-launch behavior. Randomized daytime comparisons use every assigned user, including zero-order users. The forecast predicts city-level weekly night orders, selects the method with lower backtest mean absolute error and shows a sensitivity range based on twice each city's backtest error.
 
-| Metric | Population and period | Formula and units | Denominator | Exclusions | Missing values | Source query |
-| --- | --- | --- | --- | --- | --- | --- |
-
-Document how fixed costs are allocated for each dashboard filter.

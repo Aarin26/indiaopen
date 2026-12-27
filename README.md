@@ -12,8 +12,16 @@ v1.1 adds `questions.md` and this README. The data files are unchanged from v1.
 
 ## Reproduce the analysis
 
-Install Python 3.12, create a virtual environment and install `requirements.txt`. Run `python scripts/check_setup.py`, then `python scripts/build.py`, `python analysis/experiment.py`, `python analysis/schedule.py` and `python analysis/bonus.py`. Run the bonus regression checks with `python -m unittest discover -s tests -p "test_*.py"`. Start the dashboard with `streamlit run dashboard/app.py`.
+The seven original input files are excluded from the public repository. Download the official Zippto Night Owl v1.1 dataset from the challenge page and place `orders.csv`, `customers.csv`, `stores.csv`, `riders.csv`, `experiment_assignment.csv`, `cost_sheet.json` and `cost_rider_by_hour.csv` in the repository root.
+
+Install Python 3.12, create a virtual environment and install `requirements.txt`. Run `python scripts/check_setup.py`, then `python scripts/build.py`, `python scripts/audit.py`, `python analysis/unit_economics.py`, `python analysis/experiment.py`, `python analysis/schedule.py` and `python analysis/bonus.py`. Generate the consolidated report with `python scripts/make_report.py` and check its PDF with `python scripts/check_report.py`. Run `python scripts/verify.py` and `python -m unittest discover -s tests -p "test_*.py"` for numerical and dashboard checks. Start the dashboard with `streamlit run dashboard/app.py`.
 
 The build writes a local DuckDB database and reviewed Parquet extracts. The files under `data/dashboard` supply the deployed dashboard. SQL answers and their results are in `report/answers.md`. The cleaning, metric and validation records are under `docs`.
 
 The build also writes `data/dashboard/answers.json` for the guided Ask the Data interface. The schedule analysis exports a store-weekday rule and night table. The bonus analysis exports customer behavior and forecast tables. These reviewed files allow the dashboard to run without the raw CSV inputs or local DuckDB database. The interactive schedule is a scenario based on historical store nights. The chat matches questions to verified SQL results and does not generate new queries.
+
+The consolidated submission report is `report/FINAL_REPORT.md` and `report/Zippto_Night_Owl_Report.pdf`. Its first page contains the CFO memo, followed by the audit, cost build-up, all 12 answers with SQL, experiment and bonus analyses.
+
+## Dashboard deployment
+
+Publish this repository, then point Streamlit Community Cloud at `dashboard/app.py` on the default branch. The committed `data/dashboard` extracts let the app run without the original CSV files. Keep `requirements.txt` and `.streamlit/config.toml` at the repository root. Open the deployed app and PDF report in a private browser window before submitting their links.

@@ -27,5 +27,17 @@ The dashboard has been checked for syntax and supplied with Parquet extracts. Br
 
 These checks cover local behavior. Browser interaction, final report reconciliation and public access are reserved for the final verification phase.
 
+## Final local reconciliation on 27 December 2026
+
+The full build reran from the supplied inputs. `scripts/audit.py` reconciled 340,249 raw rows to 316,981 distinct delivered orders, 10,005 unique matched refunds, 3,702 removed duplicate event rows and 896 store-nights. Every post-launch night order maps to a costed store-night. The new city-by-hour-band table contains 24 rows and reconciles to total contribution.
+
+The audited count of nonnegative store-nights is 101. It replaces an early exploratory estimate of 141 that lacked the complete refund and nightly cost calculation.
+
+`scripts/verify.py` matched all 12 published answer results to rerun SQL, reconciled 173,726 dashboard order rows to the database, and checked the first report page and all SQL source references. The nine-page PDF was rendered and its first, middle and final pages were inspected for legibility. Six automated tests passed, including a city, night, treatment-group and week filter compared with SQL. The all-open schedule preset returned ₹0 change and a GMV chat prompt returned the source answer.
+
+Browser access was unavailable through the connected computer-use host. No public repository, dashboard or report URL has been verified. These remain required before submission.
+
+The pinned `requirements.txt` installed into a fresh Python 3.12 environment. From that environment, the setup check, full SQL build, audit, unit economics, experiment, schedule, forecast, PDF generation, report verification and all six automated tests passed. The local Streamlit server returned HTTP 200. The dashboard's selected Mumbai night-control weeks 1–4 order count matched an independent SQL query.
+
 | Date | Check | Expected | Observed | Independent method | Resolution | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |

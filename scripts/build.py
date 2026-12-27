@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT / "data/work/night_owl.duckdb"
 DATABASE.parent.mkdir(parents=True, exist_ok=True)
 con = duckdb.connect(str(DATABASE))
-for name in ("01_quality.sql", "02_clean.sql", "03_economics.sql"):
+for name in ("01_quality.sql", "02_clean.sql", "03_economics.sql", "04_city_hour_economics.sql"):
     con.execute((ROOT / "sql" / name).read_text(encoding="utf-8"))
     print("Built", name)
 print("Audit", con.execute("SELECT * FROM audit_counts").fetchone())

@@ -80,9 +80,9 @@ For every chart and report figure, identify the query or script that generated i
 **Goal** — Make the analysis repeatable from a fresh checkout and the supplied v1.1 files.
 
 - [ ] Initialize Git if needed, check ignored files, create the public repository and record genuine progress commits.
-- [ ] Set up a Python environment with DuckDB, pandas, SciPy, Streamlit and Plotly. Pin tested dependencies and run the setup checker.
-- [ ] Record file names, version, row counts, column types and key relationships. Confirm that all seven inputs and 12 question mappings are present.
-- [ ] Document the commands to rebuild from raw inputs and run tests. Start the [AI log](docs/ai_usage.md) with actual assistance and verification.
+- [x] Set up a Python environment with DuckDB, pandas, SciPy, Streamlit and Plotly. Pin tested dependencies and run the setup checker.
+- [x] Record file names, version, row counts, column types and key relationships. Confirm that all seven inputs and 12 question mappings are present.
+- [x] Document the commands to rebuild from raw inputs and run tests. Start the [AI log](docs/ai_usage.md) with actual assistance and verification.
 
 **Evidence** — README setup instructions, input inventory and a successful setup check in the [validation log](docs/validation_log.md).
 
@@ -94,11 +94,11 @@ For every chart and report figure, identify the query or script that generated i
 
 ### M1 — Data quality · 12 points
 
-- [ ] Profile raw files before filtering. Count UTC rows in the original orders file and check timestamp formats against source systems.
-- [ ] Identify exact duplicates and conflicting records separately. Preserve legitimate refund rows that share an order ID with a delivery. Record the duplicate count and the rule used.
-- [ ] Standardize city names against the store lookup, exclude test orders and convert UTC to IST before assigning dates or hours.
-- [ ] Aggregate negative refunds by order ID and link them to delivered orders. Check unmatched refunds, repeated joins, missing keys and inconsistent values.
-- [ ] Reconcile raw rows to final delivered orders. Explain overlapping issue counts and verify that each delivered order appears once.
+- [x] Profile raw files before filtering. Count UTC rows in the original orders file and check timestamp formats against source systems.
+- [x] Identify exact duplicates and conflicting records separately. Preserve legitimate refund rows that share an order ID with a delivery. Record the duplicate count and the rule used.
+- [x] Standardize city names against the store lookup, exclude test orders and convert UTC to IST before assigning dates or hours.
+- [x] Aggregate negative refunds by order ID and link them to delivered orders. Check unmatched refunds, repeated joins, missing keys and inconsistent values.
+- [x] Reconcile raw rows to final delivered orders. Explain overlapping issue counts and verify that each delivered order appears once.
 
 ### Phase 3 — Calculate contribution
 
@@ -108,11 +108,11 @@ For every chart and report figure, identify the query or script that generated i
 
 ### M2 — Unit economics · 18 points
 
-- [ ] Use all 16 weeks for the cleaned delivery count. For launch metrics, start at 28 September 2026, 00:00 IST. Classify orders placed from 00:00 inclusive to 04:00 exclusive as night.
-- [ ] Apply the [cost sheet](cost_sheet.json). Net revenue = 22% × (GMV − discount) + delivery fee. Subtract the [hourly rider cost](cost_rider_by_hour.csv), ₹7 packaging and applicable night store costs.
-- [ ] Build a calendar for all 16 enabled stores across 56 nights. Verify 896 store-nights and ₹2,060,800 in fixed costs, including nights with zero orders.
-- [ ] Calculate contribution per order as total contribution divided by delivered orders. Show the breakdown by city and hour band. Document how shared fixed costs are allocated under filters and reconcile totals.
-- [ ] Independently recalculate a sample order and a full store-night. Recheck the preliminary finding of 141 break-even nights before quoting it.
+- [x] Use all 16 weeks for the cleaned delivery count. For launch metrics, start at 28 September 2026, 00:00 IST. Classify orders placed from 00:00 inclusive to 04:00 exclusive as night.
+- [x] Apply the [cost sheet](cost_sheet.json). Net revenue = 22% × (GMV − discount − linked refund) + delivery fee. Subtract the [hourly rider cost](cost_rider_by_hour.csv), ₹7 packaging and applicable night store costs.
+- [x] Build a calendar for all 16 enabled stores across 56 nights. Verify 896 store-nights and ₹2,060,800 in fixed costs, including nights with zero orders.
+- [x] Calculate contribution per order as total contribution divided by delivered orders. Show the breakdown by city and hour band. Document how shared fixed costs are allocated under filters and reconcile totals.
+- [x] Independently recalculate a sample order and a full store-night. Recheck the preliminary finding of 141 break-even nights before quoting it.
 
 ### Phase 4 — Answer the 12 questions
 
@@ -122,9 +122,9 @@ For every chart and report figure, identify the query or script that generated i
 
 ### M3 — Answer table · 20 points
 
-- [ ] Create one row per official question with its answer, units, period and complete runnable SQL. Include the table in the report and make it accessible from the dashboard.
+- [x] Create one row per official question with its answer, units, period and complete runnable SQL. Include the table in the report and make it accessible from the dashboard.
 - [ ] Check the city ranking, day/night comparisons, repeat rate and experiment denominators independently. Use refund amounts as positive magnitudes when subtracting from GMV or calculating refund rates.
-- [ ] Generate the report and dashboard from the same results. Round only for display.
+- [x] Generate the report and dashboard from the same results. Round only for display.
 
 #### The 12 official business questions
 
@@ -151,10 +151,10 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 
 ### M4 — Free-delivery experiment · 20 points
 
-- [ ] Verify assignment uniqueness, group sizes, city mix and pre-launch ordering balance. Check actual fee treatment against assignment.
-- [ ] Compare assigned groups on night-buyer conversion, orders per assigned user, average order value and contribution. Include zero-order users in conversion, frequency and contribution per assigned user.
-- [ ] Report absolute differences, relative lift where defined, 95% confidence intervals and significance. Resample customers within each group for ratio metrics so repeat orders stay together. Explain how shared store costs affect the margin comparison.
-- [ ] Plot weekly effects and compare early and late weeks to investigate novelty. Explain uncertainty and distinguish the fee waiver's effect from the effect of launching night delivery.
+- [x] Verify assignment uniqueness, group sizes, city mix and pre-launch ordering balance. Check actual fee treatment against assignment.
+- [x] Compare assigned groups on night-buyer conversion, orders per assigned user, average order value and contribution. Include zero-order users in conversion, frequency and contribution per assigned user.
+- [x] Report absolute differences, relative lift where defined, 95% confidence intervals and significance. Resample customers within each group for ratio metrics so repeat orders stay together. Explain how shared store costs affect the margin comparison.
+- [x] Plot weekly effects and compare early and late weeks to investigate novelty. Explain uncertainty and distinguish the fee waiver's effect from the effect of launching night delivery.
 
 ### Phase 6 — Deploy the dashboard
 
@@ -164,11 +164,11 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 
 ### M5 — Live dashboard · 12 points
 
-- [ ] Publish reviewed extracts. Recompute ratios and distinct customers for each selection. Keep the official answers fixed to their prescribed populations and label them separately from filtered charts.
+- [x] Publish reviewed extracts. Recompute ratios and distinct customers for each selection. Keep the official answers fixed to their prescribed populations and label them separately from filtered charts.
 - [ ] Add links to the audit, cost breakdown, SQL answers, experiment results, report and AI record. Verify that the deployment works without local raw files.
 
-- [ ] Build a Streamlit dashboard with orders, GMV, average order value, contribution per order, repeat rate and on-time percentage.
-- [ ] Support city, hour band, week and experiment-group filters with store drill-down. Show the active date range, metric definitions and clear empty states.
+- [x] Build a Streamlit dashboard with orders, GMV, average order value, contribution per order, repeat rate and on-time percentage.
+- [x] Support city, hour band, week and experiment-group filters with store drill-down. Show the active date range, metric definitions and clear empty states.
 - [ ] Test representative filter combinations against SQL. Verify the dashboard opens without login in a private browser window.
 
 ### Phase 7 — Complete the mandatory release
@@ -179,11 +179,11 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 
 ### M6 — CFO memo · 10 points
 
-- [ ] Include a one-page memo in the report with a decision, three verified pieces of evidence, risks and the next action. Explain what evidence would change the recommendation.
+- [x] Include a one-page memo in the report with a decision, three verified pieces of evidence, risks and the next action. Explain what evidence would change the recommendation.
 
 ### M7 — AI judgment · 8 points
 
-- [ ] Document specific AI assistance, how it was checked and one genuine error with the corrected result. Keep evidence as the work progresses.
+- [x] Document specific AI assistance, how it was checked and one genuine error with the corrected result. Keep evidence as the work progresses.
 
 ### Mandatory release checks
 

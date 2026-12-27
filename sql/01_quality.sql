@@ -5,6 +5,7 @@ CREATE OR REPLACE TABLE raw_customers AS SELECT * FROM read_csv_auto('customers.
 CREATE OR REPLACE TABLE raw_stores AS SELECT * FROM read_csv_auto('stores.csv', all_varchar=true);
 CREATE OR REPLACE TABLE raw_assignment AS SELECT * FROM read_csv_auto('experiment_assignment.csv', all_varchar=true);
 CREATE OR REPLACE TABLE rider_cost AS SELECT * FROM read_csv_auto('cost_rider_by_hour.csv');
+CREATE OR REPLACE TABLE cost_config AS SELECT * FROM read_json_auto('cost_sheet.json');
 CREATE OR REPLACE TABLE audit_counts AS
 SELECT count(*) AS raw_rows,
        count(*) FILTER (WHERE status='DELIVERED') AS delivered_rows,

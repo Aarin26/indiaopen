@@ -8,7 +8,5 @@ The initial schedule replay and margin figures remain analytical estimates. The 
 
 AI assisted with the schedule, forecast and guided question interface. The schedule optimizer was checked against an all-open replay and the training retention constraint. The forecast was compared with a last-week baseline using earlier weeks for each backtest prediction. The question interface was checked against all 12 official questions and an unsupported request. These checks are recorded in `tests/test_bonus.py` and `docs/validation_log.md`.
 
-| Date | Task | AI suggestion | Verification and evidence | Correction | Decision |
-| --- | --- | --- | --- | --- | --- |
+A second corrected estimate concerned profitable store-nights. An early AI-assisted exploration reported 141. The final reconciled calculation found 101 nonnegative store-nights after linking refunds and charging every enabled store-night. The audit query and corrected count are in `scripts/audit.py` and `docs/cleaning_audit.md`.
 
-Link the original output and corrected calculation for a verified error.

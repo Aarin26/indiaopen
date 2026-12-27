@@ -131,9 +131,45 @@ st.dataframe(
     hide_index=True,
     width="stretch",
 )
-schedule_tab, daytime_tab, forecast_tab, ask_tab = st.tabs(
-    ["Schedule simulator", "Daytime ordering", "Demand forecast", "Ask the data"]
+with st.expander("Unit economics by city and hour band"):
+    unit_economics = pd.read_parquet(ROOT / "data/dashboard/city_hour_economics.parquet")
+    st.dataframe(
+        unit_economics[unit_economics.city.isin(cities)][
+            ["city", "hour_band", "orders", "net_revenue_inr", "rider_cost_inr",
+             "packaging_cost_inr", "store_cost_inr", "contribution_inr"]
+        ],
+        hide_index=True, width="stretch",
+    )
+    st.caption(
+        "Since launch. This table is calculated on all delivered orders in each city "
+        "and IST hour band. The night band includes fixed costs for zero-order nights."
+    )
+experiment_tab, schedule_tab, daytime_tab, forecast_tab, ask_tab = st.tabs(
+    ["Fee experiment", "Schedule simulator", "Daytime ordering", "Demand forecast", "Ask the data"]
 )
+with experiment_tab:
+    st.subheader("Free delivery versus control")
+    weekly_experiment = pd.read_parquet(ROOT / "data/dashboard/experiment_weekly.parquet")
+    experiment_chart = px.line(
+        weekly_experiment, x="week", y="orders_per_assigned_user",
+        color="experiment_group", markers=True,
+        labels={
+            "week": "Week since launch",
+            "orders_per_assigned_user": "Night orders per assigned user",
+            "experiment_group": "Assigned group",
+        },
+        color_discrete_map={"control": "#52718E", "free_delivery": "#244B6B"},
+        template="plotly_white",
+    )
+    experiment_chart.update_layout(
+        paper_bgcolor="#F5F7F9", plot_bgcolor="#F5F7F9",
+        font=dict(color="#34495E", size=13),
+        margin=dict(l=35, r=20, t=20, b=35), height=360,
+    )
+    experiment_chart.update_xaxes(dtick=1, showgrid=False)
+    experiment_chart.update_yaxes(gridcolor="#E8EEF3", rangemode="tozero")
+    st.plotly_chart(experiment_chart, width="stretch")
+    st.markdown((ROOT / "report/experiment.md").read_text(encoding="utf-8"))
 with schedule_tab:
     st.subheader("Night schedule simulator")
     st.caption(
@@ -294,11 +330,13 @@ st.subheader("Analysis and methodology")
 for label,path in [
     ("Business questions and SQL","report/answers.md"),
     ("Data quality and cleaning","docs/cleaning_audit.md"),
+    ("Unit economics by city and hour","report/unit_economics.md"),
     ("Free-delivery experiment","report/experiment.md"),
     ("Store schedule analysis","report/schedule.md"),
     ("Daytime ordering","report/daytime.md"),
     ("Demand forecast","report/forecast.md"),
     ("CFO recommendation","report/cfo_memo.md"),
+    ("AI use and verification","docs/ai_usage.md"),
 ]:
     with st.expander(label):
         st.markdown((ROOT/path).read_text(encoding="utf-8"))
