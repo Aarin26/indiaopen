@@ -61,9 +61,13 @@ orders = con.execute("""
   SELECT city,store_id,order_date,order_hour,hour_band,experiment_group,
     gmv_inr,refund_inr,variable_contribution_inr,customer_id,
     delivered_mins<=promised_mins AS on_time
-  FROM read_parquet('data/dashboard/orders.parquet')
-""").df()
-stores = con.execute("SELECT city,store_id,night_date,fixed_cost_inr,orders,contribution_inr FROM read_parquet('data/dashboard/nights.parquet')").df()
+  FROM read_parquet(?)
+""", [str(ROOT / "data/dashboard/orders.parquet")]).df()
+stores = con.execute(
+    "SELECT city,store_id,night_date,fixed_cost_inr,orders,contribution_inr "
+    "FROM read_parquet(?)",
+    [str(ROOT / "data/dashboard/nights.parquet")],
+).df()
 con.close()
 st.sidebar.header("Filters")
 city_choice = st.sidebar.selectbox("City", ["All cities", *sorted(orders.city.unique())])
