@@ -14,11 +14,23 @@
 | Item | Current state | Required check |
 | --- | --- | --- |
 | Public repository | `main` pushed to [Aarin26/indiaopen](https://github.com/Aarin26/indiaopen); anonymous HTTPS returned 200 | Open the repository in a private browser window before submission. |
-| Live dashboard | [Deployed URL](https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/); owner reports it opens in incognito without login | Confirm filters, schedule, report download and Ask the Data in that browser session. |
+| Live dashboard | [Deployed URL](https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/); owner confirmed anonymous incognito access, KPI rendering, City filter, report download, schedule results and Ask the Data response | Check the experiment view and a store drill-down during the walkthrough. |
 | Public report | [Direct PDF](https://raw.githubusercontent.com/Aarin26/indiaopen/main/report/Zippto_Night_Owl_Report.pdf) returned HTTP 200 and 99,900 bytes anonymously | Open or download it in a private browser window before submission. |
 | Submission form | Not submitted | Enter repository, dashboard and report URLs; paste the three-line summary; confirm links before submitting because the form locks them. |
 
-The local computer-use browser host was unavailable during final verification. Anonymous HTTPS confirmed the repository and PDF are public. Automated HTTP requests to the dashboard redirected to Streamlit authentication, while the owner confirmed the dashboard opened without login in an incognito browser window. Record this distinction rather than treating the automated redirect as a passing browser check.
+The local computer-use browser host was unavailable during final verification. Anonymous HTTPS confirmed the repository and PDF are public. Automated HTTP requests to the dashboard redirected to Streamlit authentication, while the owner confirmed the dashboard and tested controls worked without login in an incognito browser window. The automated redirect remains an external verification limitation.
+
+## Mandatory requirement evidence
+
+| Requirement | Submitted evidence | Local or live check |
+| --- | --- | --- |
+| M1 Data quality | [Cleaning audit](cleaning_audit.md), [quality SQL](../sql/01_quality.sql) | Raw-to-clean counts and UTC, refund, city and duplicate reconciliations passed. |
+| M2 Unit economics | [Metric definitions](metrics.md), [city/hour results](../report/unit_economics.md) | 896 store-nights and total contribution reconciled. |
+| M3 Twelve questions | [Answers with SQL](../report/answers.md) | All 12 queries reran and matched the published results. |
+| M4 Experiment | [Experiment readout](../report/experiment.md) | Assignment, prelaunch balance, treatment compliance, intervals and weekly effects checked. |
+| M5 Dashboard | [Live app](https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/) | Local filter matched SQL; owner confirmed live KPIs, City filter and bonus interactions in incognito. |
+| M6 CFO memo | [One-page memo](../report/cfo_memo.md), [PDF](../report/Zippto_Night_Owl_Report.pdf) | Memo fills page one of the checked nine-page PDF. |
+| M7 AI judgment | [AI record](ai_usage.md) | Contains assistance, verification and a corrected error. |
 
 ## Link check after publication
 

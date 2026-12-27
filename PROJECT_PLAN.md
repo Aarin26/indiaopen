@@ -175,7 +175,7 @@ Each question maps to the SQL file with the same number in [sql/answers](sql/ans
 - [x] Build a Streamlit dashboard with orders, GMV, average order value, contribution per order, repeat rate and on-time percentage.
 - [x] Support city, hour band, week and experiment-group filters with store drill-down. Show the active date range, metric definitions and clear empty states.
 - [x] Test representative filter combinations against SQL.
-- [ ] Verify the deployed dashboard opens without login in a private browser window.
+- [x] Verify the deployed dashboard opens without login in a private browser window; the owner confirmed this and tested key controls.
 
 ### Phase 7 — Complete the mandatory release
 
@@ -256,6 +256,6 @@ Assume closed nights save ₹2,300 and lose their orders in the baseline scenari
 ## Final submission checks
 
 - [x] Public repository with reproducible SQL, documentation and genuine commit history.
-- [ ] Live dashboard and report accessible without login. Test all three links before submission because links lock after submitting.
+- [x] Live dashboard and report accessible without login. The owner checked the dashboard in incognito; anonymous HTTPS checked the repository and PDF. Reopen all three links immediately before submitting because links lock after submission.
 - [x] Three-line summary within 600 characters covering what was built, how it works and what comes next.
 - [ ] Rehearse the walkthrough using one cleaning decision, one margin calculation, one experiment limitation and the schedule test if included. Be ready to explain every submitted line of code.

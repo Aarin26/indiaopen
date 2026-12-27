@@ -45,5 +45,7 @@ The project was then pushed to `https://github.com/Aarin26/indiaopen` on `main`.
 
 The owner deployed `https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/` and confirmed it opens without login in an incognito browser window. This environment's automated HTTP request received a Streamlit authentication redirect, and its browser host was unavailable. The owner is checking key dashboard interactions in the browser; the automated redirect is retained as a limitation of external verification.
 
+The owner then confirmed in that incognito session that the KPI cards rendered, changing City updated the numbers, the PDF download worked, the schedule simulator showed results and Ask the Data answered the night repeat-rate question without error. The experiment view and store drill-down were checked locally but not yet independently observed in the deployed browser by this environment.
+
 | Date | Check | Expected | Observed | Independent method | Resolution | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
