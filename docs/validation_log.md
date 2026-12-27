@@ -43,5 +43,7 @@ After adding the report download and walkthrough link on 27 December, six tests 
 
 The project was then pushed to `https://github.com/Aarin26/indiaopen` on `main`. An anonymous HTTPS request returned 200 for the repository. The direct PDF at `https://raw.githubusercontent.com/Aarin26/indiaopen/main/report/Zippto_Night_Owl_Report.pdf` returned 200, `application/octet-stream` and 99,900 bytes, matching the local file size. The dashboard URL and private-window interaction checks remain pending.
 
+The owner deployed `https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/` and confirmed it opens without login in an incognito browser window. This environment's automated HTTP request received a Streamlit authentication redirect, and its browser host was unavailable. The owner is checking key dashboard interactions in the browser; the automated redirect is retained as a limitation of external verification.
+
 | Date | Check | Expected | Observed | Independent method | Resolution | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |

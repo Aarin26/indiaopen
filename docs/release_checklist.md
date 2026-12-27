@@ -14,11 +14,11 @@
 | Item | Current state | Required check |
 | --- | --- | --- |
 | Public repository | `main` pushed to [Aarin26/indiaopen](https://github.com/Aarin26/indiaopen); anonymous HTTPS returned 200 | Open the repository in a private browser window before submission. |
-| Live dashboard | Runs locally; no public deployment | Deploy `dashboard/app.py` from the repository on Streamlit Community Cloud. Test filters, schedule, report download and Ask the Data in a private browser window. |
+| Live dashboard | [Deployed URL](https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/); owner reports it opens in incognito without login | Confirm filters, schedule, report download and Ask the Data in that browser session. |
 | Public report | [Direct PDF](https://raw.githubusercontent.com/Aarin26/indiaopen/main/report/Zippto_Night_Owl_Report.pdf) returned HTTP 200 and 99,900 bytes anonymously | Open or download it in a private browser window before submission. |
 | Submission form | Not submitted | Enter repository, dashboard and report URLs; paste the three-line summary; confirm links before submitting because the form locks them. |
 
-The local computer-use browser host was unavailable during final verification. Anonymous HTTPS confirmed the repository and PDF are public. The dashboard and private-window interaction checks remain pending.
+The local computer-use browser host was unavailable during final verification. Anonymous HTTPS confirmed the repository and PDF are public. Automated HTTP requests to the dashboard redirected to Streamlit authentication, while the owner confirmed the dashboard opened without login in an incognito browser window. Record this distinction rather than treating the automated redirect as a passing browser check.
 
 ## Link check after publication
 
@@ -30,6 +30,6 @@ The local computer-use browser host was unavailable during final verification. A
 ## Submission fields
 
 - Repository: https://github.com/Aarin26/indiaopen
-- Live dashboard: pending public URL.
+- Live dashboard: https://indiaopen-4yfybmbttft3awbzmbtzd4.streamlit.app/
 - Report: https://raw.githubusercontent.com/Aarin26/indiaopen/main/report/Zippto_Night_Owl_Report.pdf
 - What you built, in three lines: [submission summary](../report/submission_summary.md).
