@@ -35,11 +35,13 @@ The audited count of nonnegative store-nights is 101. It replaces an early explo
 
 `scripts/verify.py` matched all 12 published answer results to rerun SQL, reconciled 173,726 dashboard order rows to the database, and checked the first report page and all SQL source references. The nine-page PDF was rendered and its first, middle and final pages were inspected for legibility. Six automated tests passed, including a city, night, treatment-group and week filter compared with SQL. The all-open schedule preset returned ₹0 change and a GMV chat prompt returned the source answer.
 
-Browser access was unavailable through the connected computer-use host. No public repository, dashboard or report URL has been verified. These remain required before submission.
+Browser access was unavailable through the connected computer-use host at this stage. Public repository, dashboard and report URLs had not yet been verified.
 
 The pinned `requirements.txt` installed into a fresh Python 3.12 environment. From that environment, the setup check, full SQL build, audit, unit economics, experiment, schedule, forecast, PDF generation, report verification and all six automated tests passed. The local Streamlit server returned HTTP 200. The dashboard's selected Mumbai night-control weeks 1–4 order count matched an independent SQL query.
 
 After adding the report download and walkthrough link on 27 December, six tests passed again, `scripts/verify.py` again reconciled all 12 answers, 173,726 dashboard rows, 896 store-nights and nine PDF pages, and `compileall` passed. These are local checks. The public-access checks remain pending in the [release checklist](release_checklist.md).
+
+The project was then pushed to `https://github.com/Aarin26/indiaopen` on `main`. An anonymous HTTPS request returned 200 for the repository. The direct PDF at `https://raw.githubusercontent.com/Aarin26/indiaopen/main/report/Zippto_Night_Owl_Report.pdf` returned 200, `application/octet-stream` and 99,900 bytes, matching the local file size. The dashboard URL and private-window interaction checks remain pending.
 
 | Date | Check | Expected | Observed | Independent method | Resolution | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |

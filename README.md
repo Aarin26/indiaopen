@@ -34,4 +34,4 @@ The [20-minute walkthrough guide](docs/walkthrough.md) maps the business decisio
 
 ## Dashboard deployment
 
-Publish this repository, then point Streamlit Community Cloud at `dashboard/app.py` on the default branch. The committed `data/dashboard` extracts let the app run without the original CSV files. Keep `requirements.txt` and `.streamlit/config.toml` at the repository root. Open the deployed app and PDF report in a private browser window before submitting their links.
+The [public repository](https://github.com/Aarin26/indiaopen) uses the `main` branch. Point Streamlit Community Cloud at `dashboard/app.py`. The committed `data/dashboard` extracts let the app run without the original CSV files. Keep `requirements.txt` and `.streamlit/config.toml` at the repository root. The [direct PDF report](https://raw.githubusercontent.com/Aarin26/indiaopen/main/report/Zippto_Night_Owl_Report.pdf) is publicly downloadable. Open all final links in a private browser window before submitting them.

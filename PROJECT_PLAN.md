@@ -84,7 +84,7 @@ For every chart and report figure, identify the query or script that generated i
 
 **Goal** — Make the analysis repeatable from a fresh checkout and the supplied v1.1 files.
 
-- [ ] Initialize Git if needed, check ignored files, create the public repository and record genuine progress commits.
+- [x] Initialize Git, check ignored files, publish the public repository and record genuine progress commits.
 - [x] Set up a Python environment with DuckDB, pandas, SciPy, Streamlit and Plotly. Pin tested dependencies and run the setup checker.
 - [x] Record file names, version, row counts, column types and key relationships. Confirm that all seven inputs and 12 question mappings are present.
 - [x] Document the commands to rebuild from raw inputs and run tests. Start the [AI log](docs/ai_usage.md) with actual assistance and verification.
@@ -255,7 +255,7 @@ Assume closed nights save ₹2,300 and lose their orders in the baseline scenari
 
 ## Final submission checks
 
-- [ ] Public repository with reproducible SQL or notebook, documentation and genuine commit history.
+- [x] Public repository with reproducible SQL, documentation and genuine commit history.
 - [ ] Live dashboard and report accessible without login. Test all three links before submission because links lock after submitting.
 - [x] Three-line summary within 600 characters covering what was built, how it works and what comes next.
 - [ ] Rehearse the walkthrough using one cleaning decision, one margin calculation, one experiment limitation and the schedule test if included. Be ready to explain every submitted line of code.
